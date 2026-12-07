@@ -199,4 +199,22 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "FSGSCpp|Component|Abilities")
 	void FSGSCppV4_Ability_Del(TSubclassOf <UGameplayAbility> UGameplayAbilityL);
 
+	
+
+	/**
+	 * Called when character takes damage, which may have killed them
+	 *
+	 * @param DamageAmount Amount of damage that was done, not clamped based on current health
+	 * @param HitInfo The hit info that generated this damage
+	 * @param DamageTags The gameplay tags of the event that did the damage
+	 * @param InstigatorCharacter The character that initiated this damage
+	 * @param DamageCauser The actual actor that did the damage, might be a weapon or projectile
+	 */
+	UFUNCTION(BlueprintImplementableEvent, Category = "FSGSCpp|Event")
+	void FSGSCppOnDamaged(float DamageAmount, const FHitResult& HitInfo, const struct FGameplayTagContainer& DamageTags, ASGSCppV4_Character* InstigatorCharacter, AActor* DamageCauser);
+
+	UFUNCTION(BlueprintImplementableEvent, Category = "FSGSCpp|Event")
+	void FSGSCppOnDeath(float DamageAmount, const FHitResult& HitInfo, const struct FGameplayTagContainer& DamageTags, ASGSCppV4_Character* InstigatorCharacter, AActor* DamageCauser);
+
+	
 };

@@ -45,3 +45,58 @@ Create a component by inheriting from the "SGSCppV4_Component_AbilitySystem" cla
 
 ## Video
 [![Getting to know the plugin 1.](Pic/Intro_Part-1.png)](https://www.youtube.com/watch?v=iqQpMJzEQr8)
+
+
+Основы Gameplay Ability, Cue, and Effect:
+
+Ability (способность) — логика (в Blueprint или коде), которая реализует саму способность.
+Cue (сигнал/эффект отображения) — любые визуальные (VFX) или звуковые (SFX) эффекты, привязанные к способности (вызываются из Blueprint способности).
+Effect (эффект) — модификатор, который изменяет атрибуты, связанные со способностью.
+Рассмотрим два примера: телепортация и постепенное исцеление (heal over time).
+
+ТЕЛЕПОРТАЦИЯ
+
+Выполняется способность «Телепортация», которая задает новое местоположение игрока.
+
+Способность вызывает Gameplay Cue, который запускает визуальные/звуковые эффекты телепортации.
+
+На игрока накладывается Gameplay Effect (эффект) «Перезарядка» (Cooldown), из-за чего он не может снова использовать телепортацию, пока этот эффект не исчезнет.
+
+ИСЦЕЛЕНИЕ
+
+Активируется способность «Постепенное исцеление».
+
+Применяется Gameplay Effect с периодическим действием (period), который восстанавливает 20 единиц здоровья при каждом срабатывании.
+
+Также накладывается Gameplay Effect «Перезарядка» (Cooldown).
+
+Gameplay Cue запускает визуальный эффект исцеления (здесь мне пока неясно, как именно вызвать его из Gameplay Ability, если используется периодический эффект).
+
+Как в примере с исцелением Gameplay Cue связан с Gameplay Effect? ​​Буду признателен за помощь и разъяснения. Хочется понять, как все эти компоненты соотносятся друг с другом.
+
+
+Gameplay Ability, Cue, and Effect
+
+Ability - BP and code that performs the ability
+Cue - any SFX or VFX tied to the ability (called by the ability BP)
+Effect - a modifier that effects attributes related to the ability
+
+TELEPORT
+
+Teleport Ability is executed and sets the players new location
+
+Teleport ability calls Gameplay Cue which essentially plays effects for the teleport
+
+Teleport Cooldown Effect is applied to the player and they cannot call teleport until the effect is removed
+
+HEAL
+
+Heal Over Time ability is called
+
+Gameplay Effect Heal Over Time is applied and has a period which grants +20 health every period
+
+Gameplay Effect CoolDown is applied
+
+Gameplay Cue plays the heal particle (still unsure how to call this from the Gameplay Ability, while using the period on the effect)
+
+How is the gameplay cue connected to the Gameplay Effect in this healing example? Any help and clarification would really be useful. Basically trying to understand how these parts all relate to one another.

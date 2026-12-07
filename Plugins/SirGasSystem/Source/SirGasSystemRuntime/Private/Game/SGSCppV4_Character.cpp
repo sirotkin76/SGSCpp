@@ -152,7 +152,7 @@ FGenericTeamId ASGSCppV4_Character::GetGenericTeamId() const
 
 bool ASGSCppV4_Character::FSGSCppGetIsAlive()
 {
-	return AttributeSet->GetMaxHealth() > 0.0f;
+	return AttributeSet->GetHealth() > 0.0f;
 }
 
 //GEngine->AddOnScreenDebugMessage(-1, 50.f, FColor::Blue, TEXT("BeginPlay")); // print string

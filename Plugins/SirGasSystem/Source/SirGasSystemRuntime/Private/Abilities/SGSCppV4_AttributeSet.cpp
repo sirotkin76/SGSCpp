@@ -4,6 +4,7 @@
 
 #include "Abilities/SGSCppV4_AttributeSet.h"
 #include "GameplayEffect.h"
+#include "NativeGameplayTags.h"
 #include "GameplayEffectExtension.h"
 #include "Game/Components/SGSCppV4_Component_AbilitySystem.h"
 #include "Game/SGSCppV4_Character.h"
@@ -348,14 +349,63 @@ void USGSCppV4_AttributeSet::PostGameplayEffectExecute(const FGameplayEffectModC
 			const float OldHealth = GetHealth();
 			SetHealth(FMath::Clamp(OldHealth - LocalDamageDone, 0.0f, GetMaxHealth()));
 
-			if (TargetCharacter)
+			if (TargetCharacter->FSGSCppGetIsAlive())
 			{
+				FGameplayCueParameters CueParams;
+				CueParams.Location = HitResult.Location;
+				CueParams.Normal = HitResult.Normal;
+				CueParams.Instigator = HitResult.GetActor();
+
+				const FGameplayTag CueTag = FGameplayTag::RequestGameplayTag(FName("GameplayCue.Cpp.Character.State.Damage.Activate"));
+
+				// Одноразовый вызов
+				GetOwningAbilitySystemComponent()->ExecuteGameplayCue(CueTag, CueParams);
+
+				// ------------------------------------------------------------------------------------------
+
+				FGameplayTagContainer HitReactionTagContainer;
+				HitReactionTagContainer.AddTag(FGameplayTag::RequestGameplayTag(FName("SGS.Cpp.Character.State.Damage.Activate")));
+				GetOwningAbilitySystemComponent()->TryActivateAbilitiesByTag(HitReactionTagContainer);
+				
 				// This is proper damage
 				TargetCharacter->HandleDamage(LocalDamageDone, HitResult, SourceTags, SourceCharacter, SourceActor);
 				// Call for all health changes
 				TargetCharacter->HandleHealthChanged(-LocalDamageDone, SourceTags);
 				
-				TargetCharacter->FSGSCppOnDamaged(LocalDamageDone, HitResult, SourceTags, SourceCharacter, SourceActor);	
+				TargetCharacter->FSGSCppOnDamaged(LocalDamageDone, HitResult, SourceTags, SourceCharacter, SourceActor);
+				
+				//FSGSCppOnDamaged(LocalDamageDone, HitResult, SourceTags, SourceCharacter, SourceActor);
+				//FSGSCppOnDamaged
+
+				Cast<USGSCppV4_Component_AbilitySystem>(GetOwningAbilitySystemComponent())->FSGSCppOnDamaged(LocalDamageDone, HitResult, SourceTags, SourceCharacter, SourceActor);
+				
+			}
+			else
+			{
+				if (IsValid(GetOwningAbilitySystemComponent()))
+				{
+					FGameplayCueParameters CueParams;
+					CueParams.Location = HitResult.Location;
+					CueParams.Normal = HitResult.Normal;
+					CueParams.Instigator = HitResult.GetActor();
+
+					const FGameplayTag CueTag = FGameplayTag::RequestGameplayTag(FName("GameplayCue.Cpp.Character.State.Death.Activate"));
+
+					// Одноразовый вызов
+					GetOwningAbilitySystemComponent()->ExecuteGameplayCue(CueTag, CueParams);
+
+					// Или добавление/снятие для длительного состояния:
+					// ASC->AddGameplayCue(CueTag, CueParams);
+					// ASC->RemoveGameplayCue(CueTag);
+				}
+
+				
+				FGameplayTagContainer HitReactionTagContainer;
+				HitReactionTagContainer.AddTag(FGameplayTag::RequestGameplayTag(FName("SGS.Cpp.Character.State.Death.Activate")));
+				GetOwningAbilitySystemComponent()->TryActivateAbilitiesByTag(HitReactionTagContainer);
+				
+				Cast<USGSCppV4_Component_AbilitySystem>(GetOwningAbilitySystemComponent())->FSGSCppOnDeath(LocalDamageDone, HitResult, SourceTags, SourceCharacter, SourceActor);
+				//FSGSCppOnDeath(LocalDamageDone, HitResult, SourceTags, SourceCharacter, SourceActor);
 			}
 		}
 	}
