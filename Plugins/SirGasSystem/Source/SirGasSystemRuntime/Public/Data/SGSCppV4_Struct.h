@@ -129,3 +129,95 @@ public:
 	/** Adds new targets to target data */
 	void AddTargets(const TArray<FHitResult>& HitResults, const TArray<AActor*>& TargetActors);
 };
+
+/** A "processed" version of RPGGameplayEffectContainer that can be passed around and eventually applied */
+USTRUCT(BlueprintType)
+struct FSGSCppV4_AttributeSetData
+{
+	GENERATED_BODY()
+
+public:
+	FSGSCppV4_AttributeSetData();
+
+	/** Computed target data */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float Level;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float Health;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float MaxHealth;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float Mana;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float MaxMana;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float Stamina;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float MaxStamina;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float AttackPower;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float DefensePower;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float MoveSpeed;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float Damage;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float ExperienceCur;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float ExperienceMax;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float Water;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float MaxWater;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float Food;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float MaxFood;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float Oxygen;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float MaxOxygen;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "AttributeSetData")
+	float Point;
+
+};
+
+/** A "processed" version of RPGGameplayEffectContainer that can be passed around and eventually applied */
+USTRUCT(BlueprintType)
+struct FSGSCppV4_StorageData
+{
+	GENERATED_BODY()
+
+public:
+	FSGSCppV4_StorageData() {};
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp|Storage|Var")
+	TArray<FSGSCppV4Slot> FSGSCpp_Slots;
+		
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp|Storage|Var")
+	int32 level;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp|Storage|Var")
+	int32 Slots_Max;
+
+};

@@ -12,6 +12,14 @@
 #include "Net/RepLayout.h"
 
 
+void USGSCppV4_Component_AbilitySystem::EvSgsCppCallUpdateLoadGameAttribute()
+{
+	if (CustomEventLoadGameUpdateAttribute.IsBound())
+	{
+		CustomEventLoadGameUpdateAttribute.Broadcast();
+	}
+}
+
 USGSCppV4_Component_AbilitySystem::USGSCppV4_Component_AbilitySystem()
 {
 }
@@ -132,6 +140,70 @@ void USGSCppV4_Component_AbilitySystem::FSGSCppV4_Skill_Del(FSGSCppV4Slot DataAs
 	{
 		FSGSCppV4_Ability_Del(SGSCppV4_InvSlot_DataAssetL->GameplayAbility);
 	}
+}
+
+void USGSCppV4_Component_AbilitySystem::FSGSCppV4_Player_AttributeSet_Set(FSGSCppV4_AttributeSetData PlayerAttributesLocal)
+{
+	AttributeSet = ISGSCppV4_Interface_GameplayAbility::Execute_FSGSCppV4_Interface_AttributeSet_Get(GetOwner());
+	
+	if (!IsValid(AttributeSet)) return;
+	
+	AttributeSet->Level = PlayerAttributesLocal.Level;
+	
+	AttributeSet->MaxHealth = PlayerAttributesLocal.MaxHealth;
+	AttributeSet->Health = PlayerAttributesLocal.Health;
+	
+	AttributeSet->MaxMana = PlayerAttributesLocal.MaxMana;
+	AttributeSet->Mana = PlayerAttributesLocal.Mana;
+	
+	AttributeSet->Damage = PlayerAttributesLocal.Damage;
+	
+	AttributeSet->MaxFood = PlayerAttributesLocal.MaxFood;
+	AttributeSet->Food = PlayerAttributesLocal.Food;
+	
+	AttributeSet->MaxOxygen = PlayerAttributesLocal.MaxOxygen;
+	AttributeSet->Oxygen = PlayerAttributesLocal.Oxygen;
+	
+	AttributeSet->Point = PlayerAttributesLocal.Point;
+	
+	AttributeSet->MaxStamina = PlayerAttributesLocal.MaxStamina;
+	AttributeSet->Stamina = PlayerAttributesLocal.Stamina;
+
+	AttributeSet->ExperienceMax = PlayerAttributesLocal.ExperienceMax;
+	AttributeSet->ExperienceCur = PlayerAttributesLocal.ExperienceCur;
+	
+	AttributeSet->Water = PlayerAttributesLocal.Water;
+	AttributeSet->MaxWater = PlayerAttributesLocal.MaxWater;
+	
+	AttributeSet->AttackPower = PlayerAttributesLocal.AttackPower;
+	AttributeSet->DefensePower = PlayerAttributesLocal.DefensePower;
+	
+	AttributeSet->MoveSpeed = PlayerAttributesLocal.MoveSpeed;
+	
+	/*
+	AttributeSet->SetLevel(PlayerAttributesLocal.Level);
+	AttributeSet->SetHealth(PlayerAttributesLocal.Health);
+	AttributeSet->SetDamage(PlayerAttributesLocal.Damage);
+	AttributeSet->SetFood(PlayerAttributesLocal.Food);
+	AttributeSet->SetMana(PlayerAttributesLocal.Mana);
+	AttributeSet->SetOxygen(PlayerAttributesLocal.Oxygen);
+	AttributeSet->SetPoint(PlayerAttributesLocal.Point);
+	AttributeSet->SetStamina(PlayerAttributesLocal.Stamina);
+	AttributeSet->SetWater(PlayerAttributesLocal.Water);
+	AttributeSet->SetAttackPower(PlayerAttributesLocal.AttackPower);
+	AttributeSet->SetDefensePower(PlayerAttributesLocal.DefensePower);
+	AttributeSet->SetExperienceCur(PlayerAttributesLocal.ExperienceCur);
+	AttributeSet->SetExperienceMax(PlayerAttributesLocal.ExperienceMax);
+	AttributeSet->SetMaxFood(PlayerAttributesLocal.MaxFood);
+	AttributeSet->SetMaxHealth(PlayerAttributesLocal.MaxHealth);
+	AttributeSet->SetMaxMana(PlayerAttributesLocal.MaxMana);
+	AttributeSet->SetMaxOxygen(PlayerAttributesLocal.MaxOxygen);
+	AttributeSet->SetMaxStamina(PlayerAttributesLocal.MaxStamina);
+	AttributeSet->SetMaxWater(PlayerAttributesLocal.MaxWater);
+	AttributeSet->SetMoveSpeed(PlayerAttributesLocal.MoveSpeed);
+	*/
+	
+	
 }
 
 void USGSCppV4_Component_AbilitySystem::FSGSCppV4_Effects_Update_UsePlayerLevel_Add(

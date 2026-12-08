@@ -33,3 +33,7 @@ void FSGSCppV4_GE_ContainerSpec::AddTargets(const TArray<FHitResult>& HitResults
 		TargetData.Add(NewData);
 	}
 }
+
+FSGSCppV4_AttributeSetData::FSGSCppV4_AttributeSetData()
+{
+}

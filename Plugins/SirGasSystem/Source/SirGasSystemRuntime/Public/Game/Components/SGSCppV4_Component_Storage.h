@@ -23,6 +23,12 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp|Storage|Var")
 	TArray<FSGSCppV4Slot> FSGSCpp_Slots;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp|Storage|Var")
+	int32 level;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp|Storage|Var")
+	int32 Slots_Max;
 
 protected:
 	// Called when the game starts

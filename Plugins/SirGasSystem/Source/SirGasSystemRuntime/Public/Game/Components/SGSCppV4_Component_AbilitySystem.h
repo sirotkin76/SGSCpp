@@ -8,6 +8,7 @@
 #include "SGSCppV4_Component_AbilitySystem.generated.h"
 
 struct FSGSCppV4Slot;
+struct FSGSCppV4_AttributeSetData;
 struct FSGSCppV4_Ability_Update;
 
 class USGSCppV4_AttributeSet;
@@ -17,13 +18,22 @@ class USGSCppV4_DataAsset_Attr_Character_Init;
 /**
  * 
  */
- //UCLASS(meta=(BlueprintSpawnableComponent), Blueprintable, BlueprintType, meta = (ShowWorldContextPin))
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FCustomEventLoadGameUpdateAttribute);
+
+//UCLASS(meta=(BlueprintSpawnableComponent), Blueprintable, BlueprintType, meta = (ShowWorldContextPin))
 UCLASS(ClassGroup=("FSGSCpp"), meta=(BlueprintSpawnableComponent), Blueprintable, BlueprintType, meta = (ShowWorldContextPin))
 class SIRGASSYSTEMRUNTIME_API USGSCppV4_Component_AbilitySystem : public UAbilitySystemComponent
 {
 	GENERATED_BODY()
 	
 public:
+	UPROPERTY(BlueprintAssignable, Category = "Events")
+	FCustomEventLoadGameUpdateAttribute CustomEventLoadGameUpdateAttribute;
+	
+	// Функция, которую можно вызвать напрямую из Блюпринта
+	UFUNCTION(BlueprintCallable, Category = "Events")
+	void EvSgsCppCallUpdateLoadGameAttribute();
+
 	
 	UPROPERTY()
 	USGSCppV4_AttributeSet* AttributeSet;
@@ -80,6 +90,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "FSGSCpp|Component|Abilities")
 	void FSGSCppV4_Skill_Del(FSGSCppV4Slot DataAsset_Skill);
 
+
+	UFUNCTION(BlueprintCallable, Category = "FSGSCpp|Component|Abilities")
+	void FSGSCppV4_Player_AttributeSet_Set (FSGSCppV4_AttributeSetData PlayerAttributesLocal);
+	
 	/**
 	* Effects_Update_UsePlayerLevel
 	*/
