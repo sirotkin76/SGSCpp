@@ -30,11 +30,9 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Events")
 	FCustomEventLoadGameUpdateAttribute CustomEventLoadGameUpdateAttribute;
 	
-	// Функция, которую можно вызвать напрямую из Блюпринта
 	UFUNCTION(BlueprintCallable, Category = "Events")
 	void EvSgsCppCallUpdateLoadGameAttribute();
 
-	
 	UPROPERTY()
 	USGSCppV4_AttributeSet* AttributeSet;
 	

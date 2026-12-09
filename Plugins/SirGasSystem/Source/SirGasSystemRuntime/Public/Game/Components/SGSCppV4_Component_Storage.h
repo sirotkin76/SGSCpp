@@ -38,6 +38,10 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
+	UFUNCTION(BlueprintImplementableEvent,BlueprintCallable, Category = "Events")
+	void EvSgsCppDataLoaded();
+
+	
 	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "FSGSCpp|Storage|Functions", meta = (DisplayName = "SGS Cpp V4 Storage Slots Get "))
 	TArray<FSGSCppV4Slot> FSGSCpp_Slots_Get();
 	

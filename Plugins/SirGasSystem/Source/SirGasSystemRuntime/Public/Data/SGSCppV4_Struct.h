@@ -20,6 +20,7 @@ class URPGAbilitySystemComponent;
 class UGameplayEffect;
 class URPGTargetType;
 class USGSCppV4_DataAsset_Attr_Slot_Skill;
+class USGSCppV4_Component_Storage;
 
 
 USTRUCT(BlueprintType)
@@ -215,9 +216,17 @@ public:
 	TArray<FSGSCppV4Slot> FSGSCpp_Slots;
 		
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp|Storage|Var")
-	int32 level;
+	int32 Level;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp|Storage|Var")
+	FName Status;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp|Storage|Var")
+	FString Info;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp|Storage|Var")
 	int32 Slots_Max;
-
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp|Storage|Var")
+	TSoftObjectPtr<USGSCppV4_Component_Storage> Component_Storage;
 };
