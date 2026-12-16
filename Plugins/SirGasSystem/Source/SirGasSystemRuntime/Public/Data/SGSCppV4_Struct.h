@@ -72,6 +72,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="FSGSCpp|InventarySystem|Navigation")
 	FName Name;
 	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="FSGSCpp|InventarySystem|Navigation")
+	FName Category;
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="FSGSCpp|InventarySystem", meta = (ClampMin=1, Min=1))
 	int32 Count = -1;
 	
@@ -80,13 +83,20 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="FSGSCpp|InventarySystem|Navigation")
 	FVector Location;
-};
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp|SoftPtr")
+	TSoftObjectPtr<UObject> SoftObject;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp|SoftPtr")
+	TSoftClassPtr<UObject> SoftClass;
+	
+};
 
 /**
  * Struct defining a list of gameplay effects, a tag, and targeting info
  * These containers are defined statically in blueprints or assets and then turn into Specs at runtime
  */
+
 USTRUCT(BlueprintType)
 struct FSGSCppGameplayEffectContainerV4
 {
