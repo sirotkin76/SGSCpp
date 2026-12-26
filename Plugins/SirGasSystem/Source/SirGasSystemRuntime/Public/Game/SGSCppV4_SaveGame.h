@@ -26,6 +26,12 @@ public:
 	void FSGSCpp_SaveData_Get(FSGSCppV4_AttributeSetData & PlayerAttributesL, FVector& PlayerLocationForSpawnL,
 		TMap<FName, FSGSCppV4_StorageData>& TMapStorageDataL);
 	
+	
+	UFUNCTION(BlueprintCallable, Category = "FSGSCpp|Data")
+	void FSGSCpp_ActorsStorageData_Set(TArray<FSGSCppV4_StorageSaveData> StoragesDataL);
+	
+	UFUNCTION(BlueprintCallable, Category = "FSGSCpp|Data")
+	TArray<FSGSCppV4_StorageSaveData> FSGSCpp_ActorsStoragesData_Get();
 protected:
 	
 	UPROPERTY()
@@ -37,5 +43,9 @@ protected:
 	UPROPERTY()
 	TMap<FName, FSGSCppV4_StorageData> TMapStorageData;
 
+	UPROPERTY()
+	TArray<FSGSCppV4_StorageSaveData> StoragesData;
+
 	
 };
+

@@ -240,3 +240,27 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp|Storage|Var")
 	TSoftObjectPtr<USGSCppV4_Component_Storage> Component_Storage;
 };
+
+USTRUCT(BlueprintType)
+struct FSGSCppV4_StorageSaveData
+{
+	GENERATED_BODY()
+
+public:
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp")
+	FString ObjectName;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="FSGSCpp")
+	TArray<FSGSCppV4Slot> Slots;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp")
+	TSoftClassPtr<UObject> SoftClass;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "FSGSCpp")
+	TSoftObjectPtr<UObject> SoftObject;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="FSGSCpp")
+	FVector Location;
+	
+};

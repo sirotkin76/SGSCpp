@@ -59,3 +59,13 @@ void USGSCppV4_SaveGame::FSGSCpp_SaveData_Get(FSGSCppV4_AttributeSetData& Player
 	PlayerLocationForSpawnL = PlayerLocationForSpawn;
 	TMapStorageDataL = TMapStorageData;
 }
+
+void USGSCppV4_SaveGame::FSGSCpp_ActorsStorageData_Set(TArray<FSGSCppV4_StorageSaveData> StoragesDataL)
+{
+	StoragesData = StoragesDataL;
+}
+
+TArray<FSGSCppV4_StorageSaveData> USGSCppV4_SaveGame::FSGSCpp_ActorsStoragesData_Get()
+{
+	return StoragesData;
+}
